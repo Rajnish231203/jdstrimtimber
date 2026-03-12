@@ -1,0 +1,617 @@
+/* ===== BASIC RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    background: #f5f5f5;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.quote-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    border: 3px solid #6B4423;
+    padding: 25px;
+}
+
+/******** LOGO WATERMARK ONLY (45 DEGREE) ********/
+
+.quote-container{
+    position: relative;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+/* LOGO WATERMARK */
+.quote-container::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("logo.jpeg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 300px;
+    opacity: 0.22;
+    transform: rotate(-45deg);
+    z-index: 0;
+}
+
+/* KEEP CONTENT ABOVE WATERMARK */
+.quote-container *{
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== HEADER SECTION ===== */
+.subheader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 5px;
+}
+
+.left-section {
+    flex: 1;
+}
+
+
+.company-title h1 {
+    font-size: 50px;
+    color: #ba0000;
+    margin: 0;
+    font-weight: bold;
+    text-align: center;
+}
+
+.company-title h3 {
+    font-size: 22px;
+    color: #012799;
+    margin-bottom: 2px;
+    font-weight: normal;
+    text-align: center;
+}
+
+.line{
+    width: 100%;
+    height: 2px;
+    background-color: #000000;
+}
+
+/* Company Contact Information */
+.company-contact {
+    font-size: 16px;
+    margin-left: 10px;
+    margin-top: 15px;
+    line-height: 1.4;
+    color: #000000;
+    margin-top: 5px;
+}
+
+/* ===== RIGHT SECTION - QUOTATION DETAILS ===== */
+.right-section {
+    text-align: right;
+}
+
+/* Quotation Title */
+.quote-title {
+    font-size: 25px;
+    color: #160092;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+
+/* Quotation Info Table */
+.quote-info-table {
+    border-collapse: collapse;
+    margin-left: auto;
+}
+
+.quote-info-table td {
+    border: 1px solid #6B4423;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.quote-info-table td:first-child {
+    text-align: left;
+    font-weight: bold;
+    background: transparent; /* FIXED: was white, now transparent */
+    padding-left: 8px;
+    min-width: 100px;
+}
+
+.quote-info-table input {
+    border: none;
+    width: 90px;
+    font-size: 11px;
+    text-align: center;
+    background: transparent; /* FIXED: added transparent background */
+}
+
+.cusres{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 5px;
+    gap: 5px;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+    background: #6B4423;
+    color: white;
+    padding: 6px 5px;
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 0px;
+    margin-bottom: 0;
+}
+
+/* ===== CUSTOMER SECTION ===== */
+.customer-section {
+    border: 1px solid #6B4423;
+    width: 50%;
+    /* border-top: none; */
+    padding: 10px;
+    font-size: 11px;
+    background: transparent; /* FIXED: added transparent background */
+}
+
+.customer-section input {
+    display: block;
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid #ddd;
+    padding: 4px 0;
+    margin-bottom: 6px;
+    font-size: 11px;
+    background: transparent; /* FIXED: added transparent background */
+}
+
+/* ===== DESCRIPTION TABLE ===== */
+.description-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 12px;
+}
+
+.description-table thead {
+    background: #6B4423;
+    color: white;
+}
+
+.description-table th {
+    padding: 6px;
+    text-align: left;
+    font-weight: bold;
+    border: 1px dashed #dcbda4;
+}
+
+/* CHANGED - Column widths adjusted */
+.description-table th:nth-child(1) {
+    width: 180px; /* Description - REDUCED width */
+}
+
+.description-table th:nth-child(2),
+.description-table th:nth-child(3),
+.description-table th:nth-child(4) {
+    text-align: center;
+    width: 90px; /* Size, Quantity, Rate - INCREASED from 70px */
+}
+
+.description-table th:nth-child(5) {
+    text-align: right;
+    width: 100px; /* Amount - INCREASED from 90px */
+}
+
+.description-table tbody {
+    border: 1px solid #6a5f55;
+}
+
+.description-table td {
+    padding: 5px 8px;
+    border: 1px dashed #dcbda4;
+}
+
+.description-table td:nth-child(2),
+.description-table td:nth-child(3),
+.description-table td:nth-child(4) {
+    text-align: center;
+}
+
+.description-table td:nth-child(5) {
+    text-align: right;
+}
+
+.description-table input[type="text"] {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+/* ===== TOTALS SECTION ===== */
+.totals-section {
+    margin-top: 5px;
+    margin-bottom: 8px;
+    float: right;
+    width: 240px;
+    font-size: 11px;
+}
+
+.totals-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1px 0;
+    align-items: center;
+}
+
+.totals-row input {
+    border: 1px solid #ddd;
+    padding: 3px 6px;
+    width: 110px;
+    text-align: right;
+    font-size: 11px;
+}
+
+.totals-row.total-row {
+    background: #8B6F47;
+    color: white;
+    padding: 8px;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.totals-row.total-row input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* ===== TERMS AND CONDITIONS ===== */
+.terms-section {
+    clear: both;
+    margin-top: 8px;
+    border: 1px solid #6B4423;
+}
+
+.terms-content {
+    padding: 8px;
+    font-size: 11px;
+}
+
+.terms-content ol {
+    margin: 5px 0 8px 20px;
+}
+
+.terms-content li {
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 11px;
+}
+
+.footer input {
+    border: none;
+    border-bottom: 1px solid #ddd;
+    width: 280px;
+    text-align: center;
+    margin: 4px 0;
+    font-size: 11px;
+}
+
+.thank-you {
+    font-style: italic;
+    font-size: 16px;
+    margin-top: 8px;
+    font-weight: bold;
+    color: #6B4423;
+}
+
+/* ===== BOTTOM SIGNATURE BOXES ===== */
+.bottom-signature-section {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    gap: 40px;
+    clear: both;
+}
+
+.bottom-signature-box {
+    flex: 1;
+    text-align: center;
+}
+
+.bottom-sign-area {
+    border: 2px solid #6B4423;
+    height: 60px;
+    width: 100%;
+    background: transparent; /* FIXED: was white, now transparent */
+    margin-bottom: 4px;
+}
+
+.bottom-sign-label {
+    font-size: 11px;
+    padding-left: 200px;
+    color: #333;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+.bottom-sign-label2 {
+    font-size: 11px;
+    padding-left: 170px;
+    color: #333;
+    font-weight: normal;
+    line-height: 1.3;
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+    
+    body {
+        padding: 0;
+        background: white;
+        margin: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        
+    }
+    
+    .quote-container {
+        border: 2px solid #6B4423 !important;
+        padding: 15px;
+        max-width: 750px;
+        margin: 0 auto;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        
+    }
+    
+    /* Further reduce all font sizes for print */
+    body {
+        font-size: 9px;
+    }
+    
+    .company-title h1 {
+        font-size: 16px;
+    }
+    
+    .company-title h3 {
+        font-size: 10px;
+    }
+    
+    .quote-title {
+        font-size: 31px;
+        color: #001695;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+    
+    .company-info {
+        font-size: 9px;
+    }
+    
+    .logo img {
+        width: 65px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .logo img {
+        width: 100px;
+        height: auto;
+    }
+
+    .company-title h1 {
+        font-size: 40px;
+        color: #c50101;
+        margin: 0;
+        font-weight: bold;
+    }
+
+    .company-title h3 {
+        font-size: 22px;
+        color: #1344d4;
+        margin: 2px 0 0 0;
+        font-weight: normal;
+    }
+
+    /* Company Contact Information */
+    .company-contact {
+        font-size: 16px;
+        margin-left: 10px;
+        margin-top: 15px;
+        line-height: 1.4;
+        color: #000000;
+        margin-top: 5px;
+    }
+
+    
+    /* Reduce table spacing more */
+    .description-table th,
+    .description-table td {
+        padding: 3px 5px;
+        font-size: 9px;
+        border: 1px dashed #dcbda4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .description-table thead {
+        background: #6B4423 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .description-table th {
+        background: #6B4423 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .description-table {
+        margin-top: 8px;
+    }
+
+    /* CHANGED - Print column widths adjusted */
+    .description-table th:nth-child(1){
+        width: 150px; /* Description - REDUCED for print */
+    }
+    
+    .description-table th:nth-child(2),
+    .description-table th:nth-child(3),
+    .description-table th:nth-child(4) {
+        width: 90px; /* Size, Quantity, Rate - INCREASED from 80px */
+    }
+    
+    .description-table th:nth-child(5) {
+        width: 80px; /* Amount - INCREASED from 65px */
+    }
+    
+    /* Reduce signature box heights for print */
+    .bottom-sign-area {
+        height: 45px;
+        border: 2px solid #6B4423 !important;
+        background: transparent !important; /* FIXED: ensure transparent in print too */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .terms-section {
+        border: 1px solid #6B4423 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    /* Reduce section spacing */
+    .section-header {
+        padding: 4px 5px;
+        font-size: 10px;
+        margin-top: 5px;
+        background: #6B4423 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .customer-section {
+        padding: 8px;
+        font-size: 9px;
+        background: transparent !important; /* FIXED: ensure transparent in print too */
+    }
+    
+    .customer-section input {
+        padding: 3px 0;
+        margin-bottom: 4px;
+        background: transparent !important; /* FIXED: ensure transparent in print too */
+    }
+
+    .quote-info-table td:first-child {
+        background: transparent !important; /* FIXED: ensure transparent in print too */
+    }
+
+    .quote-info-table input {
+        background: transparent !important; /* FIXED: ensure transparent in print too */
+    }
+    
+    .terms-content {
+        padding: 6px;
+        font-size: 9px;
+    }
+    
+    .terms-content ol {
+        margin: 4px 0 6px 15px;
+    }
+    
+    .terms-content li {
+        margin-bottom: 2px;
+        line-height: 1.3;
+    }
+    
+    .totals-section {
+        margin-top: 5px;
+        font-size: 9px;
+        width: 220px;
+    }
+    
+    .totals-row.total-row {
+        padding: 1px;
+        font-size: 11px;
+        
+        background: #8B6F47 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .totals-row.total-row input {
+        background: transparent !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    .footer {
+        margin-top: 10px;
+        font-size: 9px;
+    }
+    
+    .thank-you {
+        font-size: 12px;
+        margin-top: 6px;
+    }
+    
+    .bottom-signature-section {
+        margin-top: 10px;
+        margin-bottom: 8px;
+    }
+    
+    .bottom-sign-label {
+        font-size: 9px;
+        padding-left: 150px;
+    }
+    
+    .bottom-sign-label2 {
+        font-size: 9px;
+        padding-left: 120px;
+    }
+    
+    .header {
+        margin-bottom: 8px;
+    }
+    
+    /* Force everything on one page */
+    .quote-container {
+        page-break-inside: avoid;
+    }
+}
